@@ -300,19 +300,26 @@ export default function WorksPage() {
 
       {/* ================= ROW 1: SUMMARY CARD + HEADING (About pattern) ================= */}
       <div className="flex flex-col lg:flex-row gap-6 mt-4 mb-10">
-        {/* Small summary card - top-left, mirrors About's photo card */}
-        <div className="bg-[#1a1a1a] rounded-3xl p-10 border border-[#2a2a2a] hover:border-gray-500 hover:-translate-y-1 transition-all duration-500 w-full lg:w-[35%] flex items-center justify-center group">
-          <div className="flex flex-col items-center text-center gap-3">
-            <BracketMark className="w-10 h-10 text-[#4567ff]" />
-            <span className="text-6xl font-bold text-white">
+        {/* Small summary card - top-left, mirrors About's photo card.
+            Terminal style in the site's original theme. */}
+        <div className="bg-[#1a1a1a] rounded-3xl p-[22px] border border-[#2a2a2a] hover:border-gray-500 hover:-translate-y-1 transition-all duration-500 w-full lg:w-[35%] flex flex-col justify-center group">
+          <p className="font-mono text-xs text-[#999999]">
+            <span className="text-[#4567ff] font-bold">&lt;&gt;</span>{" "}
+            <span className="text-white">amit@works</span> $ ls projects | wc -l
+          </p>
+          <div className="flex items-baseline gap-3 mt-2.5">
+            <span className="text-[56px] leading-none font-black text-white">
               {projects.length}
             </span>
-            <span className="text-[#999999] text-xs font-semibold tracking-widest uppercase">
+            <span className="text-[#999999] text-[11px] font-semibold tracking-[3px] uppercase">
               Projects
             </span>
-            <span className="text-[#999999] text-sm">
-              {projects.filter((p) => p.live).length} live · 1 real client
-            </span>
+          </div>
+          <div className="font-mono text-xs text-[#999999] leading-[1.9] mt-3">
+            <p>&gt; {projects.filter((p) => p.live).length} deployed live</p>
+            <p>
+              &gt; 1 real client <span className="text-[#4567ff]">(WTF)</span>
+            </p>
           </div>
         </div>
 
