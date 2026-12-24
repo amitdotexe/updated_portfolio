@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Navbar from "../../components/Navbar";
-import { SiGithub, SiX, SiFiverr } from "react-icons/si";
+import { SiGithub, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 
 // Web3Forms access key - safe to expose client-side by design,
@@ -88,12 +88,8 @@ const socials = [
     icon: SiX,
     color: "#ffffff",
   },
-  {
-    name: "Fiverr",
-    href: "https://fiverr.com",
-    icon: SiFiverr,
-    color: "#1DBF73",
-  },
+  // TODO(Amit): add Fiverr profile here once the real profile URL is known.
+  // The old entry linked to the fiverr.com homepage, which helps nobody.
 ];
 
 export default function ContactPage() {

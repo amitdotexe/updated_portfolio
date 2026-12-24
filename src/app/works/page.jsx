@@ -73,6 +73,35 @@ function PreviewPanel({ headline, gradient, glow, aspect }) {
 
 const projects = [
   {
+    title: "WTF — Wow Tasty Food",
+    tag: "Flagship · Live client project",
+    accent: "#f97316",
+    tech: [
+      "Next.js",
+      "Express",
+      "MongoDB",
+      "Azure App Service",
+      "GitHub Actions",
+    ],
+    github: "https://github.com/wow-tasty-food/wtf",
+    live: "https://wtf-client-h7hydbdtcha3ehab.indiasouthcentral-01.azurewebsites.net",
+    featured: true,
+    description:
+      "Problem: a local food shop taking 30–35 orders a day had no online ordering. I built the full product for the owner — customers browse the menu, log in with an email OTP, pin their address for distance-based delivery fees and pay Cash on Delivery; the owner runs everything from a dashboard with order tracking, custom orders, menu control and daily-income history.",
+    highlights: [
+      "Architecture: Next.js client + separate Express API + MongoDB, with server-side pricing so clients can never set their own bill",
+      "Security: httpOnly JWT cookie auth, OTP rate limiting, order abuse caps, owner access locked to one email",
+      "Deployment: Azure App Service with GitHub Actions CI/CD — merging to main deploys client and server automatically",
+      "Result: live in production for a real business, not a demo",
+    ],
+    preview: {
+      headline: "Big flavour. Small prices.",
+      gradient: "from-[#331a06] via-[#0a0a0a] to-black",
+      glow: "rgba(249,115,22,0.4)",
+      aspect: "aspect-[4/3]",
+    },
+  },
+  {
     title: "SplitSync",
     tag: "Expense Sharing · v2",
     accent: "#34d399",
@@ -92,7 +121,6 @@ const projects = [
     accent: "#4567ff",
     tech: ["MERN", "FastAPI", "MongoDB"],
     github: "https://github.com/xceed-nitj/AMS-with-TimeTable",
-    featured: true,
     preview: {
       headline: "Attendance, Automated.",
       gradient: "from-[#0a1633] via-[#0a0a0a] to-black",
@@ -158,7 +186,8 @@ const projects = [
 ];
 
 function ProjectCard({ project }) {
-  const { title, tag, tech, github, live, featured, preview, accent } = project;
+  const { title, tag, tech, github, live, featured, preview, accent, description, highlights } =
+    project;
 
   return (
     <div
@@ -198,6 +227,28 @@ function ProjectCard({ project }) {
         >
           {title}
         </h3>
+
+        {description && (
+          <p className="text-[#999999] text-sm leading-relaxed mb-4">
+            {description}
+          </p>
+        )}
+        {highlights && (
+          <ul className="space-y-2 mb-5">
+            {highlights.map((h) => (
+              <li
+                key={h}
+                className="text-[#bbb] text-xs leading-relaxed flex gap-2"
+              >
+                <span
+                  className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                  style={{ background: "var(--accent)" }}
+                />
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="flex flex-wrap gap-2 mb-5">
           {tech.map((t) => (

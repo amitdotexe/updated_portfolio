@@ -13,7 +13,10 @@ import {
   SiSocketdotio,
   SiAnthropic,
   SiGithub,
+  SiPython,
+  SiGithubactions,
 } from "react-icons/si";
+import { VscAzure } from "react-icons/vsc";
 
 export default function Hero() {
   // Skills with real brand icons + accent color for each logo
@@ -28,6 +31,9 @@ export default function Hero() {
     { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
     { name: "WebSocket", icon: SiSocketdotio, color: "#ffffff" },
     { name: "AI Integration", icon: SiAnthropic, color: "#ffffff" },
+    { name: "Python", icon: SiPython, color: "#3776ab" },
+    { name: "Azure", icon: VscAzure, color: "#0078d4" },
+    { name: "GitHub Actions", icon: SiGithubactions, color: "#2088ff" },
   ];
 
   return (
@@ -47,16 +53,21 @@ export default function Hero() {
           </div>
           <div className="flex flex-col justify-center">
             <span className="text-[#999999] text-xs font-semibold tracking-widest uppercase mb-3">
-              Full-Stack Developer
+              Full-Stack Developer · DS Student
             </span>
             <h1 className="text-4xl font-bold text-white mb-4 leading-tight">
               Amit
               <br />
               Mallick.
             </h1>
-            <p className="text-[#999999] text-sm leading-relaxed max-w-[200px]">
-              I am a Full-Stack Developer based in Jalandhar.
+            <p className="text-[#999999] text-sm leading-relaxed max-w-[260px]">
+              Data Science student at NIT Jalandhar building production web
+              apps with Next.js, Node.js and MongoDB.
             </p>
+            <span className="mt-4 inline-flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3 py-1 w-fit">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Open to freelance &amp; internships
+            </span>
           </div>
           <Link
             href="/about"
@@ -219,6 +230,58 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* ================= FEATURED: WTF CASE STUDY ================= */}
+      <a
+        href="https://wtf-client-h7hydbdtcha3ehab.indiasouthcentral-01.azurewebsites.net"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-6 flex flex-col md:flex-row md:items-center gap-6 bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] relative group hover:border-orange-500/60 hover:-translate-y-1 transition-all duration-500"
+      >
+        <div className="flex-1">
+          <span className="text-orange-400 text-[10px] tracking-wider uppercase font-semibold mb-2 block">
+            Featured · Live client project
+          </span>
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            WTF — Wow Tasty Food
+          </h3>
+          <p className="text-[#999999] text-sm leading-relaxed max-w-2xl">
+            A food-ordering app I built and deployed for a real shop serving
+            30–35 customers a day: customer ordering with email-OTP login and
+            Cash on Delivery, a full owner dashboard, and CI/CD to Azure App
+            Service via GitHub Actions.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-4">
+            {["Next.js", "Express", "MongoDB", "Azure", "GitHub Actions"].map(
+              (t) => (
+                <span
+                  key={t}
+                  className="text-xs text-[#ccc] bg-[#222] border border-[#333] rounded-full px-3 py-1"
+                >
+                  {t}
+                </span>
+              )
+            )}
+          </div>
+        </div>
+        <span className="flex items-center gap-2 text-xs text-black bg-white rounded-full px-4 py-2 font-medium w-fit group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300">
+          View live app
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="w-3 h-3"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
+            />
+          </svg>
+        </span>
+      </a>
+
       {/* ================= ROW 2: SERVICES & PROFILES ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6">
         {/* Services Offering - static div, no longer a link */}
@@ -268,9 +331,6 @@ export default function Hero() {
             </div>
             <div className="w-12 h-12 rounded-full border border-[#444] bg-[#1a1a1a] hover:bg-white hover:text-black hover:-translate-y-1 hover:scale-110 transition-all duration-300 flex items-center justify-center text-white font-bold text-sm">
               X
-            </div>
-            <div className="w-12 h-12 rounded-full border border-[#444] bg-[#1a1a1a] hover:bg-white hover:text-black hover:-translate-y-1 hover:scale-110 transition-all duration-300 flex items-center justify-center text-green-500 font-bold text-sm">
-              fi
             </div>
           </div>
           <div>
