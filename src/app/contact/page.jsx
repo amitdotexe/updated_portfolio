@@ -198,28 +198,12 @@ export default function ContactPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
 
-      {/* ================= HEADER ================= */}
-      <div className="flex flex-col items-center text-center gap-4 mt-4 mb-12">
-        <span className="text-[#999999] text-[10px] tracking-[0.3em] uppercase">
-          Contact
-        </span>
-        <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white">
-          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-          LET'S TALK
-          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-        </h1>
-        <p className="text-[#999999] text-sm max-w-md leading-relaxed">
-          Have a project in mind, a question about my work, or just want to
-          say hi? Drop a message below — I usually reply within a couple of
-          days.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
-        {/* ================= INFO COLUMN ================= */}
-        <div className="lg:col-span-2 flex flex-col gap-6">
+      {/* ================= ROW 1: BEFORE-YOU-WRITE CARD + HEADING (About pattern) ================= */}
+      <div className="flex flex-col lg:flex-row gap-6 mt-4 mb-6">
+        {/* Small card - top-left, mirrors About's photo card */}
+        <div className="w-full lg:w-[35%] flex">
           {/* What helps me reply faster */}
-          <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
+          <div className="bg-[#1a1a1a] rounded-3xl p-8 border w-full border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
             <span className="text-[#999999] text-[10px] tracking-wider uppercase block mb-2">
               Before you write
             </span>
@@ -252,7 +236,35 @@ export default function ContactPage() {
               </span>
             </div>
           </div>
+        </div>
 
+        {/* Heading + Intro Card */}
+        <div className="flex flex-col gap-6 w-full lg:w-[65%]">
+          <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white text-center">
+            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+            LET'S TALK
+            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+          </h1>
+
+          <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500 flex-1">
+            <BracketMark className="w-6 h-6 text-[#4567ff] mb-6" />
+            <span className="text-[#999999] text-[10px] tracking-[0.3em] uppercase block mb-2">
+              Contact
+            </span>
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Have a project in mind?
+            </h2>
+            <p className="text-[#999999] text-base leading-relaxed max-w-xl">
+              A question about my work, or just want to say hi? Drop a
+              message below — I usually reply within a couple of days.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+        {/* ================= INFO COLUMN ================= */}
+        <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Social cards */}
           <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
             <span className="text-[#999999] text-[10px] tracking-wider uppercase block mb-2">
