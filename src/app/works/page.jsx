@@ -298,17 +298,43 @@ export default function WorksPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
 
-      {/* ================= HEADER ================= */}
-      <div className="flex flex-col items-center text-center gap-4 mt-4 mb-10">
-        <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white">
-          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-          SELECTED WORKS
-          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-        </h1>
-        <p className="text-[#999999] text-sm max-w-lg">
-          A mix of shipped products, an ongoing internship project, and a few
-          things I built purely to learn something new.
-        </p>
+      {/* ================= ROW 1: SUMMARY CARD + HEADING (About pattern) ================= */}
+      <div className="flex flex-col lg:flex-row gap-6 mt-4 mb-10">
+        {/* Small summary card - top-left, mirrors About's photo card */}
+        <div className="bg-[#1a1a1a] rounded-3xl p-10 border border-[#2a2a2a] hover:border-gray-500 hover:-translate-y-1 transition-all duration-500 w-full lg:w-[35%] flex items-center justify-center group">
+          <div className="flex flex-col items-center text-center gap-3">
+            <BracketMark className="w-10 h-10 text-[#4567ff]" />
+            <span className="text-6xl font-bold text-white">
+              {projects.length}
+            </span>
+            <span className="text-[#999999] text-xs font-semibold tracking-widest uppercase">
+              Projects
+            </span>
+            <span className="text-[#999999] text-sm">
+              {projects.filter((p) => p.live).length} live · 1 real client
+            </span>
+          </div>
+        </div>
+
+        {/* Heading + Intro Card */}
+        <div className="flex flex-col gap-6 w-full lg:w-[65%]">
+          <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white text-center">
+            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+            SELECTED WORKS
+            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+          </h1>
+
+          <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500 flex-1">
+            <BracketMark className="w-6 h-6 text-[#4567ff] mb-6" />
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Built, shipped, learning
+            </h2>
+            <p className="text-[#999999] text-base leading-relaxed max-w-xl">
+              A mix of shipped products, an ongoing internship project, and a
+              few things I built purely to learn something new.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* ================= MASONRY GRID ================= */}
