@@ -66,24 +66,49 @@ function AlertIcon({ className = "w-5 h-5" }) {
   );
 }
 
+function ArrowIcon({ className = "w-4 h-4" }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={2}
+      stroke="currentColor"
+      className={className}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
+      />
+    </svg>
+  );
+}
+
 const initialForm = { name: "", email: "", message: "" };
 
 // Real profiles, with brand-accurate icon + hover color for each
 const socials = [
   {
     name: "GitHub",
+    handle: "@amitdotexe",
+    note: "Code, projects & contributions",
     href: "https://github.com/amitdotexe",
     icon: SiGithub,
     color: "#ffffff",
   },
   {
     name: "LinkedIn",
+    handle: "Amit Mallick",
+    note: "Professional profile & updates",
     href: "https://www.linkedin.com/in/amit-mallick-269011386/",
     icon: FaLinkedin,
     color: "#0A66C2",
   },
   {
     name: "X",
+    handle: "@amitmallick837",
+    note: "Short updates & dev thoughts",
     href: "https://x.com/amitmallick837",
     icon: SiX,
     color: "#ffffff",
@@ -92,16 +117,45 @@ const socials = [
   // The old entry linked to the fiverr.com homepage, which helps nobody.
 ];
 
+const MESSAGE_MAX = 1000;
+
+function validate(form) {
+  const errors = {};
+  if (form.name.trim().length < 2) errors.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+    errors.email = "Please enter a valid email so I can reply.";
+  if (form.message.trim().length < 10)
+    errors.message = "Tell me a little more (at least 10 characters).";
+  return errors;
+}
+
 export default function ContactPage() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
 
   function handleChange(e) {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (touched[name]) {
+      setErrors(validate({ ...form, [name]: value }));
+    }
+    if (status === "success" || status === "error") setStatus("idle");
+  }
+
+  function handleBlur(e) {
+    setTouched((prev) => ({ ...prev, [e.target.name]: true }));
+    setErrors(validate(form));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
+    const validationErrors = validate(form);
+    setErrors(validationErrors);
+    setTouched({ name: true, email: true, message: true });
+    if (Object.keys(validationErrors).length > 0) return;
+
     setStatus("loading");
 
     try {
@@ -120,6 +174,8 @@ export default function ContactPage() {
       if (data.success) {
         setStatus("success");
         setForm(initialForm);
+        setTouched({});
+        setErrors({});
       } else {
         setStatus("error");
       }
@@ -128,27 +184,123 @@ export default function ContactPage() {
     }
   }
 
+  const fieldClass = (field) =>
+    `w-full bg-[#222] border rounded-2xl px-4 py-3 text-white placeholder-[#666] outline-none transition-colors duration-300 focus:border-[#4567ff] focus:ring-2 focus:ring-[#4567ff]/30 ${
+      touched[field] && errors[field] ? "border-red-400/60" : "border-[#333]"
+    }`;
+
+  const fieldError = (field) =>
+    touched[field] && errors[field] ? (
+      <p id={`${field}-error`} role="alert" className="text-red-400 text-xs">
+        {errors[field]}
+      </p>
+    ) : null;
+
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
       <Navbar />
 
-      <div className="max-w-3xl mx-auto">
-        {/* ================= HEADER ================= */}
-        <div className="flex flex-col items-center text-center gap-4 mt-4 mb-10">
-          <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white">
-            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-            LET'S TALK
-            <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
-          </h1>
-          <p className="text-[#999999] text-sm max-w-md">
-            Have a project in mind or just want to say hi? Drop a message below
-            and I'll get back to you.
-          </p>
+      {/* ================= HEADER ================= */}
+      <div className="flex flex-col items-center text-center gap-4 mt-4 mb-12">
+        <span className="text-[#999999] text-[10px] tracking-[0.3em] uppercase">
+          Contact
+        </span>
+        <h1 className="flex items-center justify-center gap-4 text-4xl md:text-6xl font-bold text-white">
+          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+          LET'S TALK
+          <BracketMark className="w-8 h-8 md:w-10 md:h-10 text-[#4567ff] flex-shrink-0" />
+        </h1>
+        <p className="text-[#999999] text-sm max-w-md leading-relaxed">
+          Have a project in mind, a question about my work, or just want to
+          say hi? Drop a message below — I usually reply within a couple of
+          days.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+        {/* ================= INFO COLUMN ================= */}
+        <div className="lg:col-span-2 flex flex-col gap-6">
+          {/* What helps me reply faster */}
+          <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
+            <span className="text-[#999999] text-[10px] tracking-wider uppercase block mb-2">
+              Before you write
+            </span>
+            <h2 className="text-xl font-bold text-white mb-5">
+              A good first message
+            </h2>
+            <ul className="flex flex-col gap-3 text-sm text-[#999999] leading-relaxed">
+              {[
+                "What you're building, in 2-3 lines",
+                "Rough timeline, if you have one",
+                "Links to anything relevant (site, repo, brief)",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-0.5 w-5 h-5 rounded-full bg-[#222] border border-[#333] flex items-center justify-center flex-shrink-0">
+                    <CheckIcon className="w-3 h-3 text-[#4567ff]" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="border-t border-[#2a2a2a] mt-6 pt-5 flex flex-col gap-1 text-sm">
+              <span className="text-[#999999] text-[10px] tracking-wider uppercase">
+                Based in
+              </span>
+              <span className="text-white font-medium">
+                Jalandhar, India · NIT Jalandhar
+              </span>
+              <span className="text-[#999999]">
+                Working with people anywhere, remotely.
+              </span>
+            </div>
+          </div>
+
+          {/* Social cards */}
+          <div className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
+            <span className="text-[#999999] text-[10px] tracking-wider uppercase block mb-2">
+              Stay with me
+            </span>
+            <h2 className="text-xl font-bold text-white mb-5">
+              Find me elsewhere
+            </h2>
+            <div className="flex flex-col gap-3">
+              {socials.map(({ name, handle, note, href, icon: Icon, color }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ "--accent": color }}
+                  className="group/social flex items-center gap-4 bg-[#222] border border-[#333] rounded-2xl px-4 py-3.5 hover:border-[color:var(--accent)]/60 hover:bg-[#262626] hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <span className="w-11 h-11 rounded-full bg-[#1a1a1a] border border-[#444] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover/social:scale-110 group-hover/social:rotate-6">
+                    <Icon size={19} color={color} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-white text-sm font-medium truncate">
+                      {name} <span className="text-[#999999] font-normal">· {handle}</span>
+                    </span>
+                    <span className="block text-[#999999] text-xs truncate">
+                      {note}
+                    </span>
+                  </span>
+                  <ArrowIcon className="w-4 h-4 ml-auto text-[#666] transition-all duration-300 group-hover/social:text-white group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* ================= FORM CARD ================= */}
-        <div className="bg-[#1a1a1a] rounded-3xl p-8 md:p-10 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
-          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <div className="lg:col-span-3 bg-[#1a1a1a] rounded-3xl p-8 md:p-10 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500">
+          <span className="text-[#999999] text-[10px] tracking-wider uppercase block mb-2">
+            Send a message
+          </span>
+          <h2 className="text-2xl font-bold text-white mb-8">
+            Tell me about it
+          </h2>
+
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
                 <label
@@ -161,12 +313,17 @@ export default function ContactPage() {
                   id="name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={form.name}
                   onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(touched.name && errors.name)}
+                  aria-describedby={touched.name && errors.name ? "name-error" : undefined}
                   placeholder="Your name"
-                  className="bg-[#222] border border-[#333] rounded-2xl px-4 py-3 text-white placeholder-[#666] outline-none focus:border-[#4567ff] transition-colors duration-300"
+                  className={fieldClass("name")}
                 />
+                {fieldError("name")}
               </div>
 
               <div className="flex flex-col gap-2">
@@ -180,32 +337,47 @@ export default function ContactPage() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={form.email}
                   onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={Boolean(touched.email && errors.email)}
+                  aria-describedby={touched.email && errors.email ? "email-error" : undefined}
                   placeholder="you@example.com"
-                  className="bg-[#222] border border-[#333] rounded-2xl px-4 py-3 text-white placeholder-[#666] outline-none focus:border-[#4567ff] transition-colors duration-300"
+                  className={fieldClass("email")}
                 />
+                {fieldError("email")}
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="message"
-                className="text-[#999999] text-[10px] tracking-wider uppercase"
-              >
-                Message
-              </label>
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="message"
+                  className="text-[#999999] text-[10px] tracking-wider uppercase"
+                >
+                  Message
+                </label>
+                <span className="text-[#666] text-[10px] tabular-nums">
+                  {form.message.length}/{MESSAGE_MAX}
+                </span>
+              </div>
               <textarea
                 id="message"
                 name="message"
                 required
-                rows={6}
+                rows={7}
+                maxLength={MESSAGE_MAX}
                 value={form.message}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(touched.message && errors.message)}
+                aria-describedby={touched.message && errors.message ? "message-error" : undefined}
                 placeholder="Tell me a bit about what you have in mind..."
-                className="bg-[#222] border border-[#333] rounded-2xl px-4 py-3 text-white placeholder-[#666] outline-none focus:border-[#4567ff] transition-colors duration-300 resize-none"
+                className={`${fieldClass("message")} resize-none`}
               />
+              {fieldError("message")}
             </div>
 
             {/* Honeypot field - Web3Forms spam protection, hidden from real users */}
@@ -218,76 +390,37 @@ export default function ContactPage() {
               autoComplete="off"
             />
 
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="group/btn self-start bg-[#212121] hover:bg-white hover:text-black hover:-translate-y-0.5 active:scale-95 active:translate-y-0 transition-all duration-300 text-white px-8 py-3 rounded-full font-medium text-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#212121] disabled:hover:text-white disabled:hover:translate-y-0"
-            >
-              {status === "loading" ? "Sending..." : "Send message"}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-                className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="group/btn bg-[#212121] hover:bg-white hover:text-black hover:-translate-y-0.5 active:scale-95 active:translate-y-0 transition-all duration-300 text-white px-8 py-3 rounded-full font-medium text-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#212121] disabled:hover:text-white disabled:hover:translate-y-0"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
-                />
-              </svg>
-            </button>
+                {status === "loading" ? "Sending..." : "Send message"}
+                <ArrowIcon className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </button>
+              <span className="text-[#666] text-xs">
+                No spam, no newsletters — just a reply from me.
+              </span>
+            </div>
 
-            {status === "success" && (
-              <div className="flex items-center gap-2 text-sm text-emerald-400 bg-emerald-400/10 border border-emerald-400/30 rounded-2xl px-4 py-3">
-                <CheckIcon className="w-4 h-4 flex-shrink-0" />
-                Message sent - thanks for reaching out, I'll reply soon.
-              </div>
-            )}
-
-            {status === "error" && (
-              <div className="flex items-center gap-2 text-sm text-red-400 bg-red-400/10 border border-red-400/30 rounded-2xl px-4 py-3">
-                <AlertIcon className="w-4 h-4 flex-shrink-0" />
-                Something went wrong - please try again in a moment.
-              </div>
-            )}
-          </form>
-        </div>
-
-        {/* ================= STAY WITH ME ================= */}
-        <div className="bg-[#1a1a1a] rounded-3xl p-8 md:p-10 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500 mt-6">
-          <div className="text-center mb-8">
-            <span className="text-[#999999] text-[10px] tracking-wider uppercase mb-1 block">
-              Stay with me
-            </span>
-            <h3 className="text-2xl font-bold text-white">Find me elsewhere</h3>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {socials.map(({ name, href, icon: Icon, color }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ "--accent": color }}
-                className="group/social flex flex-col items-center gap-3 bg-[#222] border border-[#333] rounded-2xl p-6 hover:border-[color:var(--accent)]/60 hover:-translate-y-1 hover:bg-[#262626] transition-all duration-300"
-              >
-                <div className="w-14 h-14 rounded-full bg-[#1a1a1a] border border-[#444] flex items-center justify-center transition-all duration-300 group-hover/social:scale-110 group-hover/social:rotate-6">
-                  <Icon
-                    size={24}
-                    color={color}
-                    className="transition-transform duration-300"
-                  />
+            <div aria-live="polite">
+              {status === "success" && (
+                <div className="flex items-center gap-2 text-sm text-emerald-400 bg-emerald-400/10 border border-emerald-400/30 rounded-2xl px-4 py-3">
+                  <CheckIcon className="w-4 h-4 flex-shrink-0" />
+                  Message sent - thanks for reaching out, I'll reply soon.
                 </div>
-                <span className="text-white text-xs font-medium tracking-wide">
-                  {name}
-                </span>
-              </a>
-            ))}
-          </div>
+              )}
+
+              {status === "error" && (
+                <div className="flex items-center gap-2 text-sm text-red-400 bg-red-400/10 border border-red-400/30 rounded-2xl px-4 py-3">
+                  <AlertIcon className="w-4 h-4 flex-shrink-0" />
+                  Something went wrong - please try again in a moment, or
+                  reach me on LinkedIn.
+                </div>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </div>
