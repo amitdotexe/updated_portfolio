@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,7 +66,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Navbar lives here so its position is identical on every page.
+            Shell classes match the old Home <main> (the positioning Amit
+            liked); pages render only their content below it. */}
+        <div className="min-h-screen bg-[#0f0f0f] font-sans selection:bg-gray-700 selection:text-white">
+          <Navbar />
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
