@@ -64,10 +64,6 @@ export default function Hero() {
               Data Science student at NIT Jalandhar building production web
               apps with Next.js, Node.js and MongoDB.
             </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3 py-1 w-fit">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Open to freelance &amp; internships
-            </span>
           </div>
           <Link
             href="/about"
