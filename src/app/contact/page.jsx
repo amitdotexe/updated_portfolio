@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Navbar from "../../components/Navbar";
 import { SiGithub, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 
@@ -198,7 +197,6 @@ export default function ContactPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
-      <Navbar />
 
       {/* ================= HEADER ================= */}
       <div className="flex flex-col items-center text-center gap-4 mt-4 mb-12">

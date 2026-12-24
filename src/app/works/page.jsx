@@ -1,4 +1,3 @@
-import Navbar from "../../components/Navbar";
 import { SiGithub } from "react-icons/si";
 
 // Same bracket mark used on About - ties into "full-stack developer"
@@ -298,7 +297,6 @@ function ProjectCard({ project }) {
 export default function WorksPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
-      <Navbar />
 
       {/* ================= HEADER ================= */}
       <div className="flex flex-col items-center text-center gap-4 mt-4 mb-10">

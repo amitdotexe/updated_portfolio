@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import portfolioImg from "../../image/about.png";
-import Navbar from "../../components/Navbar";
 
 // Unique brand mark - a code bracket, standing in for the generic sparkle icon.
 // Ties into "full-stack developer" instead of being a decorative star.
@@ -202,7 +201,6 @@ function EducationList({ items }) {
 export default function AboutPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 pb-20">
-      <Navbar />
 
       {/* ================= ROW 1: SELF-SUMMARY ================= */}
       <div className="flex flex-col lg:flex-row gap-6 mt-4">
