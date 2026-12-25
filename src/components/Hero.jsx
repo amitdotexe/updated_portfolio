@@ -17,6 +17,9 @@ import {
   SiGithubactions,
 } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
+import Reveal from "./Reveal";
+import Typewriter from "./Typewriter";
+import { projects } from "../data/projects";
 
 export default function Hero() {
   // Skills with real brand icons + accent color for each logo
@@ -36,13 +39,37 @@ export default function Hero() {
     { name: "GitHub Actions", icon: SiGithubactions, color: "#2088ff" },
   ];
 
+  const marqueeSkills = [
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Python",
+    "Azure",
+    "GitHub Actions",
+  ];
+
+  // Stats computed from the same projects data as the Works page.
+  const stats = [
+    { value: projects.length, label: "projects" },
+    { value: projects.filter((p) => p.live).length, label: "live" },
+    {
+      value: projects.filter((p) => p.featured).length,
+      label: "real client",
+    },
+  ];
+
   return (
     <div className="max-w-6xl mx-auto px-4 pt-10">
       {/* ================= ROW 1: HERO PROFILE & LATEST WORK ================= */}
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Main Left Profile Card */}
-        <div className="bg-[#1a1a1a] rounded-3xl p-10 flex flex-col md:flex-row items-center gap-8 w-full lg:w-[50%] relative group border border-[#2a2a2a] hover:border-gray-500 hover:-translate-y-1 transition-all duration-500">
-          <div className="bg-gradient-to-br from-[#7fb5ff] to-[#4567ff] rounded-tl-3xl rounded-br-3xl w-56 h-56 flex-shrink-0 relative overflow-hidden">
+        <Reveal className="w-full lg:w-[50%]">
+        <div className="bg-[#1a1a1a] rounded-3xl p-10 flex flex-col md:flex-row items-center gap-8 w-full h-full relative overflow-hidden group border border-[#2a2a2a] hover:border-gray-500 hover:-translate-y-1 transition-all duration-500">
+          {/* Soft blue glow pulsing behind the card content */}
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="bg-gradient-to-br from-[#7fb5ff] to-[#4567ff] rounded-tl-3xl rounded-br-3xl w-56 h-56 flex-shrink-0 relative z-10 overflow-hidden">
             <Image
               src={portfolioImg}
               alt="Amit Mallick"
@@ -51,7 +78,7 @@ export default function Hero() {
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
           </div>
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center relative z-10">
             <span className="text-[#999999] text-xs font-semibold tracking-widest uppercase mb-3">
               Full-Stack Developer · DS Student
             </span>
@@ -64,10 +91,11 @@ export default function Hero() {
               Data Science student at NIT Jalandhar building production web
               apps with Next.js, Node.js and MongoDB.
             </p>
+            <Typewriter />
           </div>
           <Link
             href="/about"
-            className="absolute bottom-6 right-6 text-[#555555] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
+            className="absolute bottom-6 right-6 z-10 text-[#555555] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -85,9 +113,10 @@ export default function Hero() {
             </svg>
           </Link>
         </div>
+        </Reveal>
 
         {/* Right Side Grid Container */}
-        <div className="flex flex-col gap-6 w-full lg:w-[50%]">
+        <Reveal delay={120} className="flex flex-col gap-6 w-full lg:w-[50%]">
           <div className="bg-[#1a1a1a] rounded-full py-4 px-8 border border-[#2a2a2a] flex items-center overflow-hidden">
             <div className="flex animate-marquee hover:[animation-play-state:paused] whitespace-nowrap">
               {[0, 1].map((i) => (
@@ -223,10 +252,47 @@ export default function Hero() {
               </div>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
 
+      {/* ================= SKILLS MARQUEE & STATS ================= */}
+      <Reveal delay={100}>
+        <div className="skills-marquee mt-6 border-t border-b border-[#2a2a2a] py-3.5">
+          <div className="skills-marquee-track font-mono text-[13px] text-[#999999]">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex items-center gap-8 pr-8"
+              >
+                {marqueeSkills.map((skill) => (
+                  <span key={skill} className="flex items-center gap-8">
+                    <span>{skill}</span>
+                    <span className="text-[#4567ff] font-bold">&lt;&gt;</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-4 md:gap-6 mt-6">
+          {stats.map(({ value, label }) => (
+            <div
+              key={label}
+              className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl px-5 py-4 font-mono text-xs text-[#999999] hover:border-[#4567ff]/50 transition-colors duration-300"
+            >
+              <span className="text-white text-2xl font-black font-sans mr-2">
+                {value}
+              </span>
+              {label}
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
       {/* ================= FEATURED: WTF CASE STUDY ================= */}
+      <Reveal delay={100}>
       <a
         href="https://wtf-client-h7hydbdtcha3ehab.indiasouthcentral-01.azurewebsites.net"
         target="_blank"
@@ -277,8 +343,10 @@ export default function Hero() {
           </svg>
         </span>
       </a>
+      </Reveal>
 
       {/* ================= ROW 2: SERVICES & PROFILES ================= */}
+      <Reveal delay={100}>
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-6">
         {/* Services Offering - static div, no longer a link */}
         <div className="lg:col-span-3 bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] hover:border-gray-500 transition-colors duration-500 flex flex-col justify-between min-h-[220px]">
@@ -353,8 +421,10 @@ export default function Hero() {
           </div>
         </Link>
       </div>
+      </Reveal>
 
       {/* ================= ROW 3: STATS & CONTACT ================= */}
+      <Reveal delay={100}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Experience + internship, colors matched to site theme, masonry layout */}
         <div className="flex flex-col md:flex-row gap-4 p-4 bg-[#1a1a1a] rounded-[2rem] border border-[#2a2a2a] items-stretch">
@@ -451,6 +521,7 @@ export default function Hero() {
           </div>
         </Link>
       </div>
+      </Reveal>
     </div>
   );
 }
