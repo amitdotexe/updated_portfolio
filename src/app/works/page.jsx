@@ -1,4 +1,5 @@
 import { SiGithub } from "react-icons/si";
+import ProjectPreview from "../../components/ProjectPreview";
 
 // Same bracket mark used on About - ties into "full-stack developer"
 function BracketMark({ className = "w-6 h-6" }) {
@@ -39,35 +40,23 @@ function CornerArrow({ className = "w-4 h-4" }) {
   );
 }
 
-// Vercel-style deployment preview: dark panel, radial glow, bold headline,
-// pill "buttons" - stands in for a real screenshot for each project card.
-// aspect varies per project so the masonry grid actually reads as masonry.
-function PreviewPanel({ headline, gradient, glow, aspect }) {
-  return (
-    <div
-      className={`relative rounded-2xl overflow-hidden mb-5 ${aspect} flex items-center justify-center text-center px-6 bg-gradient-to-br ${gradient} transition-transform duration-500 group-hover:scale-[1.02]`}
-    >
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(circle at 50% 15%, ${glow}, transparent 60%)`,
-        }}
-      />
-      <div className="relative z-10 flex flex-col items-center gap-3">
-        <h4 className="text-white font-bold text-lg md:text-xl leading-snug max-w-[220px]">
-          {headline}
-        </h4>
-        <div className="flex gap-2 mt-1">
-          <span className="text-[9px] text-white bg-white/10 border border-white/20 rounded-full px-3 py-1 backdrop-blur-sm">
-            Web App
-          </span>
-          <span className="text-[9px] text-black bg-white rounded-full px-3 py-1 font-medium">
-            Live
-          </span>
-        </div>
-      </div>
-    </div>
-  );
+// Live screenshot of the deployed site via Microlink (cached on their side,
+// so the card stays current as the project UI changes). Projects without a
+// live link use their GitHub repo OG preview image instead. If either image
+// fails to load, ProjectPreview falls back to the gradient headline panel.
+function previewImageSrc(project) {
+  if (project.live) {
+    return `https://api.microlink.io?url=${encodeURIComponent(
+      project.live
+    )}&screenshot=true&meta=false&embed=screenshot.url`;
+  }
+  if (project.github) {
+    return project.github.replace(
+      "https://github.com/",
+      "https://opengraph.githubassets.com/1/"
+    );
+  }
+  return null;
 }
 
 const projects = [
@@ -196,11 +185,14 @@ function ProjectCard({ project }) {
       }`}
     >
       {preview && (
-        <PreviewPanel
+        <ProjectPreview
           headline={preview.headline}
           gradient={preview.gradient}
           glow={preview.glow}
           aspect={preview.aspect}
+          imageSrc={previewImageSrc(project)}
+          imageAlt={`${title} live preview`}
+          isLive={Boolean(live)}
         />
       )}
 
