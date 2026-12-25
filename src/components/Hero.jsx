@@ -19,6 +19,7 @@ import {
 import { VscAzure } from "react-icons/vsc";
 import Reveal from "./Reveal";
 import Typewriter from "./Typewriter";
+import ShowcaseStack from "./ShowcaseStack";
 import { projects } from "../data/projects";
 
 export default function Hero() {
@@ -225,9 +226,7 @@ export default function Hero() {
               href="/works"
               className="bg-[#1a1a1a] rounded-3xl p-8 border border-[#2a2a2a] flex-1 flex flex-col justify-end relative group cursor-pointer hover:border-gray-500 hover:-translate-y-1 transition-all duration-500 min-h-[220px]"
             >
-              <div className="flex-grow flex items-center justify-center mb-6 opacity-50 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-32 h-20 bg-[#2a2a2a] rounded-md border border-[#333] transition-transform duration-300 group-hover:scale-105"></div>
-              </div>
+              <ShowcaseStack />
               <div>
                 <span className="text-[#999999] text-[10px] tracking-wider uppercase mb-1 block">
                   Showcase
